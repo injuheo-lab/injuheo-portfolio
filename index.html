@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inju Heo portfolio</title>
+<meta name="claude:search" content="A designer’s portfolio website showing websites, campaigns, print, event and interactive work. Visitors filter the project index by discipline, open any project in a full-screen gallery, read about services and the designer, and find contact details. Blue-black and gray fields, serif display headings and a drifting wall of project thumbnails, like an agency showreel site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: blue-black gray dominant; Playfair Display headings, white support, signal yellow accent. One family (Archivo) used at three widths: condensed poster heads, normal body, wide small labels. The work carries the colour. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13171d);--ink:light-dark(#1b2129,#eceff3);--mute:light-dark(#5a6372,#a7b0bd);--soft:light-dark(#f0f2f5,#1c222a);--line:light-dark(#d9dee5,#2c343f);--blue:#2b3440;--on:#fff;--blue2:light-dark(#3d4a5c,#8e9bb0);--sun:#5583ac;--sunink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-variation-settings:normal;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.8vw,60px)}
+a{color:inherit}img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid currentColor;background:none;font-weight:650;text-decoration:none}
+.btn.sun{background:var(--sun);color:var(--sunink);border-color:var(--sun)}
+img[data-src]{opacity:0}img.in{opacity:1;transition:opacity .45s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--blue);color:var(--on)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:block;font:700 24px/1 "Playfair Display",Georgia,serif;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;flex:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;font-weight:600;border-radius:8px;white-space:nowrap}
+nav ul a:hover{background:#ffffff1c}
+.menu{display:none;margin-left:auto;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid #ffffff55;border-radius:999px;background:none;color:inherit;font-weight:600}
+.menu i{display:grid;gap:4px;width:16px}.menu i::before,.menu i::after{content:"";height:2px;background:currentColor;border-radius:1px}
+@media(max-width:640px){nav .wrap{height:58px}.logo{font-size:21px}.menu{display:inline-flex}
+nav ul{display:none;position:absolute;top:58px;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:6px 16px 14px;background:var(--blue);box-shadow:0 12px 24px #0004}
+nav.open ul{display:flex}nav ul a{padding:14px 4px;font-size:18px;border-radius:0;border-bottom:1px solid #ffffff1f}nav li:last-child a{border-bottom:0}}
+</style>
+<nav aria-label="Main"><div class="wrap">
+<a href="#top" class="logo">Inju Heo</a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="navlist"><i aria-hidden="true"></i>Menu</button>
+<ul id="navlist"><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<style>
+.hero{background:var(--blue);color:var(--on);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(calc(100svh - 64px),820px);overflow:hidden}
+.hero .copy{padding:clamp(40px,6vw,80px) clamp(16px,4vw,40px) clamp(40px,6vw,80px) max(clamp(16px,4vw,40px),calc((100vw - 1240px)/2 + 40px));display:flex;flex-direction:column;justify-content:center;gap:28px}
+.hero h1{font-size:clamp(48px,6.6vw,104px);overflow-wrap:anywhere;line-height:1;letter-spacing:-.015em}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:0;color:#c9d0da}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 12px;height:100%;max-height:820px;position:relative;-webkit-mask:linear-gradient(#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(#0000,#000 12%,#000 88%,#0000)}
+.col{display:flex;flex-direction:column;gap:12px;animation:drift var(--d,60s) linear infinite}
+.col:nth-child(2){animation-direction:reverse}
+.wall:hover .col{animation-play-state:paused}
+.col button{padding:0;border:0;background:#3a4452;border-radius:6px;overflow:hidden;aspect-ratio:1;flex:none}
+.col img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.col button:hover img{transform:scale(1.06)}
+@keyframes drift{to{transform:translateY(-50%)}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero .copy{padding-top:48px;padding-bottom:36px}.wall{height:auto;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max-content;padding:0 0 20px;-webkit-mask:none;mask:none;overflow:hidden}.wall .col{flex-direction:row;animation-name:slide;height:136px}.col:nth-child(n+2){display:none}.col button{height:136px;width:136px}@keyframes slide{to{transform:translateX(-50%)}}}
+</style>
+<header class="hero" id="top">
+<div class="copy">
+<h1>Creative mind in every pixel.</h1>
+<p>Turning ideas into compelling visual stories that capture attention, communicate clearly, and inspire action—bringing every vision to life from the first sketch to the final launch.</p>
+<div class="acts"><a class="btn sun" href="#work">See the work</a><a class="btn" href="#contact">Request a quote</a></div>
+</div>
+<div class="wall" id="wall" aria-label="Project thumbnails"></div>
+</header>
+
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:32px}
+.head p{max-width:30em;margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.tags li{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+</style>
+
+<style>
+.work{padding:clamp(64px,9vw,120px) 0}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
+.chips button span{color:var(--mute);font-weight:500;margin-left:6px}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.chips button[aria-pressed=true] span{color:#b4bcc8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{border-radius:8px}.tile .cap{padding:28px 10px 8px}.tile .cap b{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tile .cap small{display:none}}
+.tile{position:relative;padding:0;border:0;background:var(--soft);border-radius:10px;overflow:hidden;aspect-ratio:1;text-align:left}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.tile .cap{position:absolute;inset:auto 0 0;padding:40px 14px 12px;background:linear-gradient(#0000,#161b22e6);color:#fff;transform:translateY(101%);transition:transform .3s}
+.tile .cap b{display:block;font-variation-settings:"wdth" 75;font-size:18px;line-height:1.15}
+.tile .cap small{font-size:13px;opacity:.85}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.05)}
+.tile:hover .cap,.tile:focus-visible .cap{transform:none}
+@media(hover:none){.tile .cap{transform:none}}
+.count{color:var(--mute);margin:16px 0 0}
+.empty{grid-column:1/-1;padding:48px;text-align:center;background:var(--soft);border-radius:10px}
+</style>
+<section class="work" id="work" aria-labelledby="wh">
+<div class="wrap">
+<div class="head"><h2 id="wh">Featured Projects</h2><p>Sample projects from the archive. Filter by discipline and open any piece to see the full set.</p></div>
+<div class="bar"><div class="chips" id="chips" role="group" aria-label="Filter by discipline"></div></div>
+<div class="grid" id="grid"></div>
+<p class="count" id="count" aria-live="polite"></p>
+</div>
+</section>
+
+<style>
+.svc{background:var(--blue);color:var(--on);padding:clamp(64px,9vw,120px) 0}
+.svc .head p{color:#c9d0da}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.row{border-top:1.5px solid #ffffff33;padding:26px 0 30px;display:grid;gap:10px;align-content:start}
+.row h3{font-size:clamp(20px,1.8vw,24px)}
+.row p{margin:0;color:#c9d0da;max-width:36em}
+.row button{justify-self:start;display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:8px 0;color:var(--on);font-weight:700;min-height:44px}
+.row button span{text-decoration:underline;text-decoration-color:#ffffff80;text-underline-offset:4px}
+.row button svg{flex:none;width:20px;height:20px;color:var(--sun);transition:transform .2s}
+.row button:hover svg{transform:scale(1.15)}
+@media(max-width:760px){.rows{grid-template-columns:1fr}}
+</style>
+<section class="svc" id="services" aria-labelledby="sh">
+<div class="wrap">
+<div class="head"><h2 id="sh">Creative Solutions</h2><p>From the first idea to the final details, strategy, design, and execution work together to create meaningful, consistent experiences across every platform and touchpoint.</p></div>
+<div class="rows" id="rows"></div>
+</div>
+</section>
+
+<style>
+.about{padding:clamp(64px,9vw,120px) 0 clamp(24px,3vw,40px)}
+.ab>div{max-width:880px}
+.ab h2{margin-bottom:24px}
+.ab .lead{font-size:clamp(19px,1.8vw,22px);line-height:1.5;margin:0 0 28px}
+dl.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:0;border-top:1.5px solid var(--line)}
+dl.facts dt,dl.facts dd{padding:14px 0;border-bottom:1.5px solid var(--line);margin:0}
+.pubs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pubs span{color:var(--mute);font-size:14px;margin-left:6px}
+dl.facts dt{font-weight:700;padding-right:28px;font-variation-settings:"wdth" 80}
+@media(max-width:760px){dl.facts{grid-template-columns:1fr}dl.facts dt{border:0;padding-bottom:0}}
+</style>
+<section class="about" id="about" aria-labelledby="ah">
+<div class="wrap ab">
+<div>
+<h2 id="ah">Inju Heo</h2>
+<p class="lead">I am a creative director and designer who leads brand, digital and print work from concept through execution, combining creative vision, technical expertise and client-focused strategy. My work spans brand identity, websites and UI/UX, advertising and campaign design, social media, motion graphics and AI-integrated creative solutions for non-profit, government, commercial and arts clients.</p>
+<dl class="facts">
+<dt>Education</dt><dd>B.A. in Graphic Design. M.F.A. in Visual Communication Design and M.F.A. in Computer Art, from the School of Visual Arts in New York and Ewha Womans University in Seoul.</dd>
+<dt>Recognition</dt><dd>Gold Addy Award (AAF District 5) and other national and international honors. Work featured in Graphis Annual and Communication Arts.</dd>
+<dt>Teaching</dt><dd>Taught computer graphics courses at Cleveland State University and American University.</dd>
+<dt>Publication</dt><dd><ul class="pubs">
+<li><b>Virtual Illusion</b> <span>May 1998</span><br>School of Visual Arts, Computer Arts</li>
+<li><b>Media Design</b> <span>February 1996</span><br>Sigongsa Press, ISBN 89-7259-497-0</li>
+<li><b>Graphic Studio</b> <span>August 1995</span><br>INFO Book Press, ISBN 89-8054-098-1</li>
+</ul></dd>
+<dt>Community</dt><dd>Served as a board member and creative director of AIGA Cleveland.</dd>
+</dl>
+</div>
+</div>
+</section>
+
+<style>
+.quotes{background:var(--soft);padding:clamp(40px,5vw,64px) 0 clamp(64px,9vw,110px)}
+.qs{overflow:hidden;outline-offset:6px;touch-action:pan-y}
+.qtrack{display:flex;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+blockquote{flex:0 0 100%;margin:0;display:flex;flex-direction:column;gap:22px;padding-right:2px}
+blockquote p{margin:0;font:500 clamp(22px,2.6vw,34px)/1.35 "Playfair Display",Georgia,serif;max-width:32em}
+blockquote p::before{content:"“";display:block;font-size:88px;line-height:.6;height:36px;font-weight:700;color:var(--blue2)}
+blockquote footer{color:var(--mute);font-size:16px}
+.qnav{display:flex;align-items:center;gap:16px;margin-top:32px}
+.qnav>button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:none;font-size:20px}
+.qnav>button:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:4px}
+.dots button{width:28px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots button::after{content:"";width:10px;height:10px;border-radius:5px;background:var(--line);transition:width .25s,background .25s}
+.dots button[aria-current=true]::after{width:24px;background:var(--blue2)}
+.clients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:clamp(56px,8vw,96px)}
+.clients h3{font-size:19px;margin-bottom:12px}
+.clients ul{list-style:none;margin:0;padding:0}
+.clients li{padding:9px 0;border-bottom:1px solid var(--line)}
+@media(max-width:860px){.clients{grid-template-columns:1fr}}
+</style>
+<section class="quotes" aria-labelledby="qh">
+<div class="wrap">
+<div class="head"><h2 id="qh">What clients say</h2></div>
+<div class="qs" id="qs" tabindex="0" aria-label="Client quotes, one at a time" aria-live="polite"><div class="qtrack" id="qtrack">
+<blockquote><p>You’ve captured the essence of these artists as people and as working musicians, but you’ve also caught the joy they’ve had in making music together all these years.</p><footer>The Kalichstein-Laredo-Robinson Trio</footer></blockquote>
+<blockquote><p>During recent job interviews they received very positive feedback on the ISAO public website from a pair of experienced candidates. Thanks so much for helping us create a positive, professional image.</p><footer>Richard A. Lipsey, Deputy Director, ISAO Standards Organization</footer></blockquote>
+<blockquote><p>Design that evolves through effective partnership and laser focus on the user experience. The resulting website deftly engages visitors in a vast array of cultural experiences.</p><footer>Diana C. Altman, project director, AzerbaijaniArtifacts.com</footer></blockquote>
+</div></div>
+<div class="qnav"><button id="qprev" aria-label="Previous quote">←</button><div class="dots" id="dots" role="group" aria-label="Choose a quote"></div><button id="qnext" aria-label="Next quote">→</button></div>
+<div class="clients">
+<div><h3>Government and nonprofit</h3><ul><li>Jewish Federation of Cleveland</li><li>United Way of Greater Cleveland</li><li>Old Stone Church</li><li>Westminster Presbyterian Church, Akron</li><li>Church of the Covenant</li><li>US House of Representatives, Office of the Clerk</li><li>US Department of Defense</li></ul></div>
+<div><h3>Arts and culture</h3><ul><li>Kalichstein-Laredo-Robinson Trio</li><li>Cavani String Quartet</li><li>Azerbaijani Artifacts</li><li>Cellist Sharon Robinson</li><li>Violinist Jan Sloman</li><li>Violinist Sean Y. Lim</li><li>Violinist Ruben Rengel</li><li>Cellist Lydia Rhea</li><li>Violist Dongyeob Kang</li></ul></div>
+<div><h3>Commercial</h3><ul><li>LMI Consulting</li><li>ISAO Standards Organization</li><li>Balaya</li><li>CardStar</li><li>Fritz Duda</li><li>My Kid’s Pediatrics</li><li>Bobbie’s Dairy Dip</li></ul></div>
+</div>
+</div>
+</section>
+
+
+<style>
+.contact{background:var(--sun);color:var(--sunink);padding:clamp(64px,9vw,120px) 0}
+.contact h2{font-size:clamp(44px,6.8vw,96px);line-height:1.02;letter-spacing:-.015em;max-width:10em}
+.ct{display:flex;flex-direction:column;align-items:flex-start;gap:28px;margin-top:36px}
+.ct p{margin:0;max-width:30em;font-size:19px}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mail .cta{min-height:52px;padding:0 28px;font-size:17px;background:#fff;color:var(--blue);border-color:#fff}
+.mail .cta:hover{background:transparent;color:#fff}
+footer.site{background:var(--blue);color:var(--on);padding:28px 0}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+footer.site p{margin:0;color:#b4bcc8;font-size:15px}
+footer.site a{font-weight:600}
+</style>
+<section class="contact" id="contact" aria-labelledby="ch">
+<div class="wrap">
+<h2 id="ch">Let’s make your next project.</h2>
+<div class="ct">
+<p>Tell me what you’re planning, a website, a campaign, an event or a print piece, and I’ll come back with ideas and a quote.</p>
+<div class="mail"><a class="btn cta" href="mailto:injuheo@gmail.com?subject=New%20project">Let’s Make It Happen</a></div>
+</div>
+</div>
+</section>
+<footer class="site"><div class="wrap"><p>© <span id="yr">2026</span> Inju Heo. All rights reserved.</p></div></footer>
+
+<style>
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:#161b22;color:#fff}
+dialog::backdrop{background:#161b22cc}
+.lb{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100%}
+.stage{position:relative;display:flex;flex-direction:column;min-height:0}
+.slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:flex;padding:clamp(12px,3vw,40px);min-height:0}
+.slide img{width:100%;height:100%;object-fit:contain}
+.nav2{position:absolute;inset:50% 12px auto;display:flex;justify-content:space-between;pointer-events:none;transform:translateY(-50%)}
+.nav2 button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:22px;backdrop-filter:blur(6px)}
+.nav2 button:hover{background:#ffffff38}
+.nav2 button:disabled{opacity:0}
+.strip{display:flex;gap:8px;padding:0 16px 16px;overflow-x:auto;justify-content:center}
+.strip button{flex:none;width:64px;height:48px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#222;opacity:.55}
+.strip button[aria-current=true]{border-color:var(--sun);opacity:1}
+.strip img{width:100%;height:100%;object-fit:cover}
+.info{background:#222a35;padding:28px;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+.info .x{align-self:flex-end;border:0;background:#ffffff1f;color:#fff;width:44px;height:44px;border-radius:50%;font-size:18px}
+.info h3{font-size:clamp(22px,1.8vw,26px)}
+.info .who{color:#b4bcc8;margin:0}
+.info p{margin:0;color:#dfe3e9}
+.info .tags li{background:transparent;border-color:#ffffff40}
+.info .ctr{color:#b4bcc8;font-size:15px;margin:0}
+.pn{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pn button{min-height:48px;border-radius:10px;border:1.5px solid #ffffff40;background:none;color:#fff;padding:8px 12px;text-align:left;font-size:14px}
+.pn button b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn button:last-child{text-align:right}
+.pn button:hover{background:#ffffff14}
+@media(max-width:900px){.lb{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.slide{padding:56px 8px 8px}.nav2 button{width:44px;height:44px}.strip{justify-content:flex-start;padding:0 12px 10px}.strip button{width:52px;height:40px}.info{max-height:38dvh;padding:16px 16px 20px;gap:10px}.info .tags{display:none}.pn button{min-height:44px;padding:6px 10px}.info .x{position:absolute;top:12px;right:12px;z-index:2}.info h3{font-size:21px}}
+</style>
+<dialog id="lb" aria-label="Project gallery"><div class="lb">
+<div class="stage"><div class="slides" id="slides" tabindex="0" aria-label="Images"></div>
+<div class="nav2"><button id="iprev" aria-label="Previous image">←</button><button id="inext" aria-label="Next image">→</button></div>
+<div class="strip" id="strip"></div></div>
+<aside class="info"><button class="x" id="close" aria-label="Close gallery">✕</button><div id="meta" style="display:flex;flex-direction:column;gap:14px"></div><div class="pn"><button id="pprev"></button><button id="pnext"></button></div></aside>
+</div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* load images only as they come into view */
+const show=i=>{if(!i.dataset.src)return;const d=()=>i.classList.add('in');i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});i.src=i.dataset.src;i.removeAttribute('data-src')};
+const mkIO=(root,margin)=>'IntersectionObserver' in window?new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);show(e.target)}}),{root,rootMargin:margin}):null;
+const pageIO=mkIO(null,'300px 0px');
+const watch=(el,io=pageIO)=>el.querySelectorAll('img[data-src]').forEach(i=>io?io.observe(i):show(i));
+const CATS=['Web','Print','Digital','Event','Sign','Interactive','Brand','Teach'];
+const LABEL={Web:'Websites',Print:'Print',Digital:'Email and social',Event:'Events',Sign:'Signage',Interactive:'Interactive and motion',Brand:'Brand identity',Teach:'Teaching'};
+const SERVICES=[
+['Website development','Web','Professionally developed sites, built for desktop and mobile, easy to maintain and ready to grow with your organization.'],
+['Digital marketing','Digital','Social media and email campaigns: the most time- and cost-effective way to reach audiences, manage subscribers and track results.'],
+['Event promotion','Event','An event theme with the marketing to drive registration: website, email, social, print invitations, signage, presentations and motion graphics.'],
+['Mobile and interactive','Interactive','Apps, touch-screen kiosks and motion pieces for iOS, Android and the web.'],
+['Brand identity','Brand','Logos and identity standards that give everything after them a unique, unified look.'],
+['Print design','Print','Flyers, brochures, infographics, reports and promotions with layouts, type, photos and illustration that leave a lasting impression.']];
+
+let P=[],filter='All',cur=null,img=0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const byId=id=>P.find(p=>p.id===id);
+
+
+
+function render(){
+  const list=P.filter(p=>filter==='All'||p.cats.includes(filter));
+  $('#grid').innerHTML=list.length?list.map(p=>`<button class="tile" data-id="${p.id}" aria-label="${esc(p.title)}, ${esc(p.client)}"><img data-src="${p.thumb}" alt="" width="640" height="640"><span class="cap"><b>${esc(p.title)}</b><small>${esc(p.client)}</small></span></button>`).join(''):'<div class="empty">No projects in this category yet.</div>';
+  watch($('#grid'));
+  $('#count').textContent=`Showing ${list.length} of ${P.length} projects`;
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===filter));
+}
+function setFilter(c){filter=c;render()}
+
+function chips(){
+  const n=c=>c==='All'?P.length:P.filter(p=>p.cats.includes(c)).length;
+  $('#chips').innerHTML=['All',...CATS].map(c=>`<button data-c="${c}" aria-pressed="false">${c==='All'?'All':LABEL[c]}<span>${n(c)}</span></button>`).join('');
+  $('#rows').innerHTML=SERVICES.map(([t,c,d])=>`<div class="row"><h3>${t}</h3><p>${d}</p><button data-svc="${c}"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><rect x="1" y="1" width="8" height="8" rx="2"/><rect x="11" y="1" width="8" height="8" rx="2"/><rect x="1" y="11" width="8" height="8" rx="2"/><rect x="11" y="11" width="8" height="8" rx="2"/></svg><span>See ${n(c)} ${({Web:"website",Print:"print",Digital:"email and social",Event:"event",Sign:"signage",Interactive:"interactive and motion",Brand:"brand identity"})[c]} projects</span></button></div>`).join('');
+}
+
+function wall(){
+  const pool=shuffle([...P]);
+  const cols=[[],[],[]];pool.forEach((p,i)=>cols[i%3].push(p));
+  $('#wall').innerHTML=cols.map((c,i)=>{const t=c.map(p=>`<button data-id="${p.id}" aria-label="Open ${esc(p.title)}"><img data-src="${p.thumb}" alt="" width="640" height="640"></button>`).join('');return `<div class="col" style="--d:${[70,90,78][i]}s">${t}${t.replace(/data-id/g,'tabindex="-1" aria-hidden="true" data-id')}</div>`}).join('');
+  watch($('#wall'));
+}
+
+
+/* lightbox */
+const lb=$('#lb'),slides=$('#slides');
+const slideIO=mkIO(slides,'0px 100%'),stripIO=mkIO($('#strip'),'0px 240px');
+function open(id,push=true){
+  const p=byId(id);if(!p)return;cur=p;img=0;
+  slides.innerHTML=p.images.map(([s,w,h],i)=>`<div class="slide"><img ${i?'data-src':'src'}="${s}" width="${w}" height="${h}" alt="${esc(p.title)}, image ${i+1} of ${p.images.length}"></div>`).join('');
+  $('#strip').innerHTML=p.images.length>1?p.images.map(([s],i)=>`<button data-i="${i}" aria-label="Image ${i+1}"><img data-src="${s}" alt=""></button>`).join(''):'';
+  $('#meta').innerHTML=`<h3>${esc(p.title)}</h3><p class="who">${esc(p.client)}${p.year?', '+p.year:''}</p><p>${esc(p.summary).replace(/\*(.+?)\*/g,'<em>$1</em>')}</p><ul class="tags">${p.cats.map(c=>`<li>${LABEL[c]}</li>`).join('')}</ul><p class="ctr" id="ctr"></p>`;
+  const i=P.indexOf(p),pr=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
+  $('#pprev').innerHTML=`Previous project<b>${esc(pr.title)}</b>`;$('#pprev').dataset.id=pr.id;
+  $('#pnext').innerHTML=`Next project<b>${esc(nx.title)}</b>`;$('#pnext').dataset.id=nx.id;
+  if(!lb.open)lb.showModal();
+  slides.scrollLeft=0;watch(slides,slideIO);watch($('#strip'),stripIO);sync();slides.focus({preventScroll:true});
+  if(push&&location.hash!=='#project-'+id)history.replaceState(null,'','#project-'+id);
+}
+function sync(){
+  const n=cur.images.length;
+  $('#ctr').textContent=n>1?`Image ${img+1} of ${n}`:'1 image';
+  $('#iprev').disabled=img===0;$('#inext').disabled=img>=n-1;
+  document.querySelectorAll('#strip button').forEach((b,i)=>b.setAttribute('aria-current',i===img));
+}
+const go=i=>{const n=cur.images.length;img=Math.max(0,Math.min(n-1,i));slides.children[img].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});sync()};
+let st;slides.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(slides.scrollLeft/slides.clientWidth);if(i!==img){img=i;sync()}},80)});
+$('#iprev').onclick=()=>go(img-1);$('#inext').onclick=()=>go(img+1);
+$('#strip').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
+$('#pprev').onclick=e=>open(+e.currentTarget.dataset.id);$('#pnext').onclick=e=>open(+e.currentTarget.dataset.id);
+$('#close').onclick=()=>lb.close();
+lb.addEventListener('close',()=>{if(location.hash.startsWith('#project-'))history.replaceState(null,'',location.pathname+location.search)});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();img>=cur.images.length-1?$('#pnext').click():go(img+1)}if(e.key==='ArrowLeft'){e.preventDefault();img<=0?$('#pprev').click():go(img-1)}});
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-id]');if(t&&!t.closest('#lb')){open(+t.dataset.id);return}
+  const c=e.target.closest('[data-c]');if(c){setFilter(c.dataset.c);return}
+  const s=e.target.closest('[data-svc]');if(s){setFilter(s.dataset.svc);$('#work').scrollIntoView()}
+});
+const fromHash=()=>{const m=location.hash.match(/^#project-(\d+)$/);if(m)open(+m[1],false)};
+addEventListener('hashchange',fromHash);
+
+/* phone menu */
+const nav=document.querySelector('nav'),mb=$('#menu');
+mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+$('#navlist').addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+$('#yr').textContent=new Date().getFullYear();
+/* quotes slider */
+const qs=$('#qs'),qtr=$('#qtrack'),qn=qtr.children.length;let qi=0;
+$('#dots').innerHTML=[...qtr.children].map((_,i)=>`<button data-q="${i}" aria-label="Quote ${i+1} of ${qn}"></button>`).join('');
+const qgo=i=>{qi=Math.max(0,Math.min(qn-1,i));qtr.style.transform=`translateX(${-qi*100}%)`;[...qtr.children].forEach((c,k)=>c.setAttribute('aria-hidden',k!==qi));$('#qprev').disabled=qi===0;$('#qnext').disabled=qi===qn-1;document.querySelectorAll('#dots button').forEach((b,k)=>b.setAttribute('aria-current',k===qi))};
+$('#qprev').onclick=()=>qgo(qi-1);$('#qnext').onclick=()=>qgo(qi+1);
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)qgo(+b.dataset.q)});
+qs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();qgo(qi+1)}if(e.key==='ArrowLeft'){e.preventDefault();qgo(qi-1)}});
+let qx=null;qs.addEventListener('pointerdown',e=>{qx=e.clientX});
+qs.addEventListener('pointerup',e=>{if(qx===null)return;const d=e.clientX-qx;qx=null;if(Math.abs(d)>40)qgo(qi+(d<0?1:-1))});
+qs.addEventListener('pointercancel',()=>{qx=null});
+qgo(0);
+fetch('projects.json').then(r=>r.json()).then(d=>{P=shuffle(d);chips();render();wall();fromHash()}).catch(()=>{$('#grid').innerHTML='<div class="empty">The project list didn’t load. Reload the page to try again.</div>'});
+}
+</script>
+</body>
+</html>
