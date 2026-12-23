@@ -304,10 +304,9 @@ function chips(){
 }
 
 function wall(){
-  const pool=shuffle([...P]);
+  const pool=shuffle([...P]).slice(0,30);
   const cols=[[],[],[]];pool.forEach((p,i)=>cols[i%3].push(p));
-  $('#wall').innerHTML=cols.map((c,i)=>{const t=c.map(p=>`<button data-id="${p.id}" aria-label="Open ${esc(p.title)}"><img data-src="${p.thumb}" alt="" width="640" height="640"></button>`).join('');return `<div class="col" style="--d:${[70,90,78][i]}s">${t}${t.replace(/data-id/g,'tabindex="-1" aria-hidden="true" data-id')}</div>`}).join('');
-  watch($('#wall'));
+  $('#wall').innerHTML=cols.map((c,i)=>{const t=c.map(p=>`<button data-id="${p.id}" aria-label="Open ${esc(p.title)}"><img src="${p.thumb}" alt="" width="640" height="640" decoding="async"></button>`).join('');return `<div class="col" style="--d:${[70,90,78][i]}s">${t}${t.replace(/data-id/g,'tabindex="-1" aria-hidden="true" data-id')}</div>`}).join('');
 }
 
 
