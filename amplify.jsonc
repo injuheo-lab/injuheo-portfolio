@@ -1,0 +1,11 @@
+{
+  // Must match the app name shown in the Amplify console.
+  "name": "injuheo-portfolio",
+
+  // Static site: no dependencies to install. The build step only copies
+  // the site files into "dist", which Amplify then serves.
+  "deploy": {
+    "build": "rm -rf dist && mkdir -p dist && cp -R index.html projects.json t img dist/",
+    "output_directory": "dist"
+  }
+}
