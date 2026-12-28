@@ -273,7 +273,7 @@ const mkIO=(root,margin)=>'IntersectionObserver' in window?new IntersectionObser
 const pageIO=mkIO(null,'300px 0px');
 const watch=(el,io=pageIO)=>el.querySelectorAll('img[data-src]').forEach(i=>io?io.observe(i):show(i));
 const CATS=['Web','Print','Digital','Event','Sign','Interactive','Brand','Teach'];
-const LABEL={Web:'Websites',Print:'Print',Digital:'Email and social',Event:'Events',Sign:'Signage',Interactive:'Interactive and motion',Brand:'Brand identity',Teach:'Teaching'};
+const LABEL={Web:'Websites',Print:'Print',Digital:'Email and social',Event:'Events',Sign:'Signage',Interactive:'Interactive and motion',Brand:'Brand identity',Teach:'Teaching',Feat:'Featured'};
 const SERVICES=[
 ['Website development','Web','Professionally developed sites, built for desktop and mobile, easy to maintain and ready to grow with your organization.'],
 ['Digital marketing','Digital','Social media and email campaigns: the most time- and cost-effective way to reach audiences, manage subscribers and track results.'],
@@ -283,7 +283,7 @@ const SERVICES=[
 ['Brand identity','Brand','Logos and identity standards that give everything after them a unique, unified look.'],
 ['Print design','Print','Flyers, brochures, infographics, reports and promotions with layouts, type, photos and illustration that leave a lasting impression.']];
 
-let P=[],filter='All',cur=null,img=0;
+let P=[],filter='Feat',cur=null,img=0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const byId=id=>P.find(p=>p.id===id);
 
@@ -300,7 +300,7 @@ function setFilter(c){filter=c;render()}
 
 function chips(){
   const n=c=>c==='All'?P.length:P.filter(p=>p.cats.includes(c)).length;
-  $('#chips').innerHTML=['All',...CATS].map(c=>`<button data-c="${c}" aria-pressed="false">${c==='All'?'All':LABEL[c]}<span>${n(c)}</span></button>`).join('');
+  $('#chips').innerHTML=['Feat','All',...CATS].map(c=>`<button data-c="${c}" aria-pressed="false">${c==='All'?'All':LABEL[c]}<span>${n(c)}</span></button>`).join('');
   $('#rows').innerHTML=SERVICES.map(([t,c,d])=>`<div class="row"><h3>${t}</h3><p>${d}</p><button data-svc="${c}"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><rect x="1" y="1" width="8" height="8" rx="2"/><rect x="11" y="1" width="8" height="8" rx="2"/><rect x="1" y="11" width="8" height="8" rx="2"/><rect x="11" y="11" width="8" height="8" rx="2"/></svg><span>See ${n(c)} ${({Web:"website",Print:"print",Digital:"email and social",Event:"event",Sign:"signage",Interactive:"interactive and motion",Brand:"brand identity"})[c]} projects</span></button></div>`).join('');
 }
 
@@ -318,7 +318,7 @@ function open(id,push=true){
   const p=byId(id);if(!p)return;cur=p;img=0;
   slides.innerHTML=p.images.map(([s,w,h],i)=>`<div class="slide"><img ${i?'data-src':'src'}="${s}" width="${w}" height="${h}" alt="${esc(p.title)}, image ${i+1} of ${p.images.length}"></div>`).join('');
   $('#strip').innerHTML=p.images.length>1?p.images.map(([s],i)=>`<button data-i="${i}" aria-label="Image ${i+1}"><img data-src="${s}" alt=""></button>`).join(''):'';
-  $('#meta').innerHTML=`<h3>${esc(p.title)}</h3><p class="who">${esc(p.client)}${p.year?', '+p.year:''}</p><p>${esc(p.summary).replace(/\*(.+?)\*/g,'<em>$1</em>')}</p><ul class="tags">${p.cats.map(c=>`<li>${LABEL[c]}</li>`).join('')}</ul><p class="ctr" id="ctr"></p>`;
+  $('#meta').innerHTML=`<h3>${esc(p.title)}</h3><p class="who">${esc(p.client)}${p.year?', '+p.year:''}</p><p>${esc(p.summary).replace(/\*(.+?)\*/g,'<em>$1</em>')}</p><ul class="tags">${p.cats.filter(c=>c!=='Feat').map(c=>`<li>${LABEL[c]}</li>`).join('')}</ul><p class="ctr" id="ctr"></p>`;
   const i=P.indexOf(p),pr=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
   $('#pprev').innerHTML=`Previous project<b>${esc(pr.title)}</b>`;$('#pprev').dataset.id=pr.id;
   $('#pnext').innerHTML=`Next project<b>${esc(nx.title)}</b>`;$('#pnext').dataset.id=nx.id;
